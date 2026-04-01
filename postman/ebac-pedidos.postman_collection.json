@@ -1,0 +1,108 @@
+{
+  "info": {
+    "name": "EBAC - Microsserviços Pedidos",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Criar pedido",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{
+  "cliente": "Anderson",
+  "produto": "Notebook",
+  "valor": 4500.90,
+  "itens": [
+    {"nome": "Notebook", "quantidade": 1},
+    {"nome": "Mouse", "quantidade": 1}
+  ],
+  "enderecoEntrega": {
+    "cidade": "Diadema",
+    "estado": "SP"
+  }
+}"
+        },
+        "url": {
+          "raw": "http://localhost:8081/orders",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8081",
+          "path": ["orders"]
+        }
+      }
+    },
+    {
+      "name": "Listar pedidos gerados",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:8081/orders",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8081",
+          "path": ["orders"]
+        }
+      }
+    },
+    {
+      "name": "Contar pedidos gerados",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:8081/orders/count",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8081",
+          "path": ["orders", "count"]
+        }
+      }
+    },
+    {
+      "name": "Listar pedidos persistidos",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:8082/orders/persisted",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8082",
+          "path": ["orders", "persisted"]
+        }
+      }
+    },
+    {
+      "name": "Listar impressões",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:8083/prints",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8083",
+          "path": ["prints"]
+        }
+      }
+    },
+    {
+      "name": "Health - order-service",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:8081/actuator/health",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8081",
+          "path": ["actuator", "health"]
+        }
+      }
+    }
+  ]
+}
